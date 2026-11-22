@@ -1,7 +1,9 @@
 .gradle/
 .gradle-codex-audit/
+.gradle-security-audit/
 .gradle-*-home/
 build/
+build-security-audit/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite-verify-output/
