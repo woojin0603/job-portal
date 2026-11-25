@@ -462,7 +462,7 @@ html[data-app-theme='dark'] .landing-section-head h2 { color: #edf4ef !important
 .posting-list-header,
 .posting-list-row {
   display: grid;
-  grid-template-columns: 48px minmax(210px, 1.25fr) minmax(280px, 2fr) minmax(180px, 1fr) minmax(110px, 0.65fr) minmax(42px, 92px);
+  grid-template-columns: 48px minmax(0, 1.25fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, .65fr) 92px;
   gap: 18px;
   align-items: center;
 }
@@ -6296,7 +6296,7 @@ html[data-app-theme='dark'] .similar-list .empty {
 }
 .posting-group-list .posting-group-summary {
   min-height: 106px;
-  grid-template-columns: 48px minmax(210px, 1.25fr) minmax(280px, 2fr) minmax(180px, 1fr) minmax(110px, 0.65fr) minmax(76px, 92px);
+  grid-template-columns: 48px minmax(0, 1.25fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, .65fr) 92px;
   gap: 14px;
   padding: 18px 22px;
   border: 0;
@@ -7306,4 +7306,47 @@ html[data-app-theme='dark'] .offline-notice button {
 @media (max-width: 620px) {
   .offline-notice { align-items: stretch; flex-direction: column; }
   .offline-notice button { width: 100%; }
+}
+
+/* 좁은 데스크톱 창에서는 메뉴와 검색 필터가 줄을 나눠 배치된다. */
+@media (761px <= width <= 1120px) {
+  body > #root > header .bar,
+  body > #root > header .bar .main-navigation {
+    flex-wrap: wrap;
+    min-width: 0;
+    height: auto;
+  }
+
+  .posting-keyword-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .posting-keyword-search label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (701px <= width <= 1120px) {
+  .posting-list-header,
+  .posting-list-row,
+  .posting-group-list .posting-group-summary {
+    column-gap: 10px;
+    padding-inline: 12px;
+  }
+
+  .posting-list-row > *,
+  .posting-group-list .posting-group-summary > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.posting-keyword-search :is(input, select),
+.grid .date > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.grid .date > div {
+  overflow-wrap: anywhere;
 }
