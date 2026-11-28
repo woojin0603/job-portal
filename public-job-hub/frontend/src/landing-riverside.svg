@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380">
+  <title>Public Job Hub용으로 제작한 가상의 강변 도시</title>
+  <circle cx="591" cy="87" r="46" fill="#edc98f"/>
+  <path d="M0 252 164 128l89 52 103-91 138 107 108-60 178 114v75H0Z" fill="#92b8ac"/>
+  <path d="M0 275 203 206l142 42 169-52 266 53v87H0Z" fill="#6b9987"/>
+  <g fill="#447b72">
+    <path d="M348 270v-78h39v78zm51 0V158h46v112zm57 0v-91h33v91zm45 0V133h43v137zm56 0v-62h40v62zm52 0v-85h50v85zm62 0v-53h38v53z"/>
+    <path d="M521 134v-25h4v25z"/>
+  </g>
+  <path d="M0 308q168-54 360-32t420-20v124H0Z" fill="#85b8c1"/>
+  <path d="M108 334h180m76-29h86m75 39h198m-358 20h89" fill="none" stroke="#d8efea" stroke-width="3" stroke-linecap="round"/>
+  <path d="M264 295q121-28 313-13m-267 4v26m75-35v24m83-24v23m75-22v22" fill="none" stroke="#365d56" stroke-width="5"/>
+  <path d="M615 380q57-40 165-49v49Z" fill="#4c806b"/>
+</svg>

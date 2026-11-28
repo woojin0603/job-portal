@@ -7308,6 +7308,38 @@ html[data-app-theme='dark'] .offline-notice button {
   .offline-notice button { width: 100%; }
 }
 
+.landing-main .landing-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.landing-main .landing-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(61%, 900px);
+  z-index: -1;
+  pointer-events: none;
+  background: url('./landing-riverside.svg') right bottom / contain no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+
+html[data-app-theme='dark'] .landing-main .landing-hero::before {
+  opacity: .45;
+}
+
+@media (max-width: 760px) {
+  .landing-main .landing-hero::before {
+    width: 100%;
+    opacity: .28;
+    mask-image: linear-gradient(transparent 30%, #000 100%);
+  }
+
+  html[data-app-theme='dark'] .landing-main .landing-hero::before {
+    opacity: .22;
+  }
+}
+
 /* 좁은 데스크톱 창에서는 메뉴와 검색 필터가 줄을 나눠 배치된다. */
 @media (761px <= width <= 1120px) {
   body > #root > header .bar,
