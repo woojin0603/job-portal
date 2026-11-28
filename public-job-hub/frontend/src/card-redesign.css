@@ -7382,3 +7382,31 @@ html[data-app-theme='dark'] .landing-main .landing-hero::before {
 .grid .date > div {
   overflow-wrap: anywhere;
 }
+
+/* 다크 모드의 바깥 윤곽선만 숨겨 기존 간격과 행 구분선을 유지한다. */
+html[data-app-theme='dark'] body #root :is(
+  .landing-main .landing-menu,
+  .landing-main .landing-card,
+  .landing-main .landing-card:is(.postings, .mypage, .notice),
+  .grid > .card,
+  .posting-filter-panel,
+  .posting-list,
+  .posting-changes-panel,
+  .admin-recovery-panel
+):not(:focus-visible) {
+  border-inline-color: transparent !important;
+  border-block-end-color: transparent !important;
+}
+
+html[data-app-theme='dark'] body #root :is(
+  .landing-main .landing-menu,
+  .landing-main .landing-card,
+  .landing-main .landing-card:is(.postings, .mypage, .notice),
+  .grid > .card:not(.deadline-urgent),
+  .posting-filter-panel,
+  .posting-list,
+  .posting-changes-panel,
+  .admin-recovery-panel
+):not(:focus-visible) {
+  border-block-start-color: transparent !important;
+}
