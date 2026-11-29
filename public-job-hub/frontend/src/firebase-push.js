@@ -70,7 +70,7 @@ export async function registerPushNotifications(securePost, requestPermission = 
         // Android 설치형 PWA는 Notification 생성자를 지원하지 않을 수 있으므로
         // 전면 실행 중에도 서비스워커를 통해 시스템 알림을 표시한다.
         try {
-          await registration.showNotification(data.title || 'JOB HUB KOREA', {
+          await registration.showNotification(data.title || '공공나침반', {
             body: data.body || '새로운 채용 알림이 있습니다.',
             icon: '/icons/icon-192.png',
             badge: '/icons/icon-192.png',

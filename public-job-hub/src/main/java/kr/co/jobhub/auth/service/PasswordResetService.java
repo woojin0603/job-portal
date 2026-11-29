@@ -117,7 +117,7 @@ public class PasswordResetService {
                     + resetUrl + "\n\n본인이 요청하지 않았다면 이 메일을 무시하세요.";
             String htmlText = """
                     <div style="font-family:Arial,'Noto Sans KR',sans-serif;color:#24342d;line-height:1.65">
-                      <h2 style="margin:0 0 16px">JOB HUB KOREA 비밀번호 재설정</h2>
+                      <h2 style="margin:0 0 16px">공공나침반 비밀번호 재설정</h2>
                       <p>아래 버튼을 눌러 30분 안에 비밀번호를 재설정해 주세요.</p>
                       <p style="margin:24px 0">
                         <a href="%s" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#17624b;color:#fff;text-decoration:none;font-weight:700">비밀번호 재설정</a>
@@ -131,7 +131,7 @@ public class PasswordResetService {
             MimeMessageHelper helper = new MimeMessageHelper(message, false, StandardCharsets.UTF_8.name());
             helper.setFrom(fromAddress);
             helper.setTo(recipientAddress);
-            helper.setSubject("[JOB HUB KOREA] 비밀번호 재설정");
+            helper.setSubject("[공공나침반] 비밀번호 재설정");
             helper.setText(plainText, htmlText);
             mailSender.send(message);
         } catch (MailException | MessagingException | IllegalArgumentException exception) {

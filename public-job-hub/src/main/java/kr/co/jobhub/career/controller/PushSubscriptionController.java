@@ -80,7 +80,7 @@ public class PushSubscriptionController {
     @PostMapping("/test")
     public TestResult test(Principal principal) {
         AppUser user = user(principal);
-        int delivered = notifications.sendToUser(user.id, "JOB HUB 알림 테스트",
+        int delivered = notifications.sendToUser(user.id, "공공나침반 알림 테스트",
                 "실제 푸시 알림 연결이 완료되었습니다.", "/mypage", "연결 테스트");
         return new TestResult(notifications.enabled(), delivered);
     }

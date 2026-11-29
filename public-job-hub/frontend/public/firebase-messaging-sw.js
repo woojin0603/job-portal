@@ -14,7 +14,7 @@ firebase.initializeApp({
 
 firebase.messaging().onBackgroundMessage((payload) => {
   const data = payload.data || {}
-  self.registration.showNotification(data.title || 'JOB HUB KOREA', {
+  self.registration.showNotification(data.title || '공공나침반', {
     body: data.body || '새로운 채용 알림이 있습니다.',
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
