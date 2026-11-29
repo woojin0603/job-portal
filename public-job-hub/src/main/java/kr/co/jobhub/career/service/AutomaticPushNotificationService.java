@@ -193,7 +193,7 @@ public class AutomaticPushNotificationService {
                 category = "관심 기관 신규 공고";
             }
             case "IMPORTANT_NOTICE" -> {
-                title = "공공나침반 중요 공지 테스트";
+                title = "JOB HUB 중요 공지 테스트";
                 body = "관리자 중요 공지 알림이 정상적으로 전달되었습니다.";
                 category = "중요 공지";
                 link = "/community";

@@ -2701,7 +2701,7 @@ function ApplicationDashboard({ applications, onOpen, onEditSpec, onSaveTracking
       `UID:jobhub-${item.id}-${date}-${index}@public-job-hub`,
       `DTSTART;VALUE=DATE:${date.replaceAll('-', '')}`,
       `SUMMARY:${escapeIcs(`[${label}] ${item.organization} ${item.title}`)}`,
-      `DESCRIPTION:${escapeIcs(evidence || item.memo || '공공나침반 지원 일정')}`,
+      `DESCRIPTION:${escapeIcs(evidence || item.memo || 'JOB HUB KOREA 지원 일정')}`,
       `URL:${escapeIcs(item.sourceUrl)}`,
       'END:VEVENT',
     ])
@@ -3314,7 +3314,7 @@ const LEGAL_CONTENT = {
     sections: [
       [
         '제1조 목적',
-        '본 약관은 공공나침반가 제공하는 채용공고 조회, 스크랩, 역량 관리, 알림 및 커뮤니티 서비스의 이용 조건을 정합니다.',
+        '본 약관은 Public Job Hub가 제공하는 채용공고 조회, 스크랩, 역량 관리, 알림 및 커뮤니티 서비스의 이용 조건을 정합니다.',
       ],
       [
         '제2조 서비스 성격',
@@ -3403,7 +3403,7 @@ const LEGAL_CONTENT = {
       ],
       [
         '개인정보 보호 문의',
-        '개인정보 보호책임자는 공공나침반 운영자입니다. 개인정보 관련 문의와 권리 행사는 사이트의 공지·Q&A에서 접수합니다. 정식 출시 전 운영자 실명 또는 사업자명과 전용 이메일을 운영자 안내에 공개합니다.',
+        '개인정보 보호책임자는 Public Job Hub 운영자입니다. 개인정보 관련 문의와 권리 행사는 사이트의 공지·Q&A에서 접수합니다. 정식 출시 전 운영자 실명 또는 사업자명과 전용 이메일을 운영자 안내에 공개합니다.',
       ],
     ],
   },
@@ -3420,7 +3420,7 @@ const LEGAL_CONTENT = {
   contact: {
     title: '운영자 안내',
     sections: [
-      ['서비스 운영', '서비스명: 공공나침반 · 운영자: 공공나침반 운영자'],
+      ['서비스 운영', '서비스명: Public Job Hub · 운영자: Public Job Hub 운영자'],
       [
         '문의 방법',
         '사이트의 공지·Q&A 게시판에서 서비스 문의, 개인정보 권리 행사, 계정 삭제 요청을 접수합니다.',
@@ -3445,7 +3445,7 @@ function LegalDialog({ type, onClose }) {
         <button className="close" onClick={onClose}>
           ×
         </button>
-        <p className="eyebrow">공공나침반</p>
+        <p className="eyebrow">PUBLIC JOB HUB</p>
         <h2>{content.title}</h2>
         <p className="legal-effective">시행일 2026년 11월 8일 · 버전 2026-11-08</p>
         <div className="legal-sections">
@@ -3468,7 +3468,7 @@ function PublicPolicyPage({ type }) {
   const content = LEGAL_CONTENT[type]
   return (
     <article className="public-policy-page">
-      <p className="eyebrow">공공나침반 정책 안내</p>
+      <p className="eyebrow">PUBLIC JOB HUB POLICY</p>
       <h1>{content.title}</h1>
       <p className="legal-effective">시행일 2026년 11월 8일 · 버전 2026-11-08</p>
       <div className="legal-sections">
@@ -3489,7 +3489,7 @@ function AccountDeletionGuide({ user, onLogin, onMyPage, onOpenLegal }) {
       <p className="eyebrow">ACCOUNT &amp; DATA</p>
       <h1>계정 및 개인정보 삭제 안내</h1>
       <p className="lead">
-        공공나침반 회원은 앱을 다시 설치하지 않아도 웹에서 계정과 연결 데이터를 직접
+        Public Job Hub 회원은 앱을 다시 설치하지 않아도 웹에서 계정과 연결 데이터를 직접
         삭제할 수 있습니다.
       </p>
       <ol>
@@ -3573,7 +3573,7 @@ function AuthDialog({ mode, onClose, onSubmit, onSwitch, onForgot, onOpenLegal, 
         <button className="close" onClick={onClose} aria-label="닫기">
           ×
         </button>
-        <p className="eyebrow">공공나침반</p>
+        <p className="eyebrow">JOB HUB KOREA</p>
         <h2>{mode === 'register' ? '회원가입' : '로그인'}</h2>
         <form
           onSubmit={(e) => {
@@ -6608,7 +6608,7 @@ function LandingPage({ onPostings, onMyPage, onCommunity, onSuccess, onSearch })
     <section className="landing-page">
       <div className="landing-hero">
         <div className="landing-intro">
-          <p className="eyebrow">공공나침반</p>
+          <p className="eyebrow">PUBLIC JOB HUB</p>
           <h1>
             <span>내일을 여는 공공일자리</span>
             <span>새로운 시작을 향한 연결고리</span>
@@ -6720,7 +6720,7 @@ function AppSettingsDialog({ user, settings, onSettingsChange, preference, onPre
             <label className="app-setting-toggle"><span><b>화면 전환 효과 줄이기</b><small>움직임을 줄여 눈의 피로와 배터리 부담을 낮춥니다.</small></span><input type="checkbox" checked={settings.reduceMotion} onChange={(event) => updateSetting('reduceMotion', event.target.checked)} /></label>
           </section>
           <section className="app-settings-section app-settings-about">
-            <div><strong>공공나침반</strong><span>설치형 웹 앱 · 버전 0.1</span></div>
+            <div><strong>Public Job Hub</strong><span>설치형 웹 앱 · 버전 0.1</span></div>
             <button type="button" onClick={() => onSettingsChange({ theme: 'system', textSize: 'normal', reduceMotion: false, postingView: 'list' })}>기기 설정 초기화</button>
           </section>
         </div>
@@ -7789,7 +7789,7 @@ export default function App() {
             onClick={resetHome}
             aria-label="검색과 필터를 초기화하고 처음 화면으로 이동"
           >
-            공공나침반
+            JOB HUB KOREA
           </button>
           <span>한눈에 확인하는 공공기관 채용공고</span>
           <button
@@ -8503,7 +8503,7 @@ export default function App() {
       )}
       <footer className="site-footer">
         <div>
-          <strong>공공나침반</strong>
+          <strong>Public Job Hub</strong>
           <span>공공기관 채용정보와 지원 준비를 한곳에서 관리합니다.</span>
         </div>
         <nav aria-label="서비스 정책">

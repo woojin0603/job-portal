@@ -8,8 +8,8 @@ const pwa = VitePWA({
   includeAssets: ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'],
   manifest: {
     id: '/',
-    name: '공공나침반 - 공공기관 채용정보',
-    short_name: '공공나침반',
+    name: 'JOB HUB KOREA - 공공기관 채용정보',
+    short_name: 'JOB HUB',
     description: '공공기관 채용공고를 확인하고 스크랩하는 앱',
     lang: 'ko-KR',
     start_url: '/',
