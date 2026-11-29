@@ -430,10 +430,6 @@ function compactPositionLabel(position, fallbackRegion) {
   return region ? `${category} (${region})` : category
 }
 
-function sourceIconUrl(job) {
-  return job?.id ? `/api/postings/${job.id}/logo` : ''
-}
-
 function postingDeadlineLabel(deadline) {
   if (!deadline) return '마감일 미정'
   const today = new Date()
@@ -480,15 +476,6 @@ function PostingGroup({ jobs, mode, renderJob, numberFor }) {
           <>
             <span className="posting-list-number">{numberFor(representative)}</span>
             <span className="posting-list-organization posting-group-list-organization">
-              <span className="posting-group-symbol" aria-hidden="true">
-                <b>{representative.organization?.trim()?.charAt(0) || 'J'}</b>
-                <img
-                  src={sourceIconUrl(representative)}
-                  alt=""
-                  loading="lazy"
-                  onError={(event) => { event.currentTarget.style.display = 'none' }}
-                />
-              </span>
               <span>
                 <strong>{representative.organization || '기관 미확인'}</strong>
                 <small>{institutionClassification(representative)}</small>
@@ -501,15 +488,6 @@ function PostingGroup({ jobs, mode, renderJob, numberFor }) {
           </>
         ) : (
           <>
-            <span className="posting-group-symbol" aria-hidden="true">
-              <b>{representative.organization?.trim()?.charAt(0) || 'J'}</b>
-              <img
-                src={sourceIconUrl(representative)}
-                alt=""
-                loading="lazy"
-                onError={(event) => { event.currentTarget.style.display = 'none' }}
-              />
-            </span>
             <span className="posting-group-copy">
               <small>
                 {institutionClassification(representative)}
@@ -586,8 +564,6 @@ function PostingListRow({
 }) {
   const deadlineLabel = postingDeadlineLabel(job.deadline)
   const urgent = deadlineLabel === 'D-Day' || /^D-[12]$/.test(deadlineLabel)
-  const [iconFailed, setIconFailed] = useState(false)
-  const iconUrl = sourceIconUrl(job)
   const position = job.positions?.[0]
   const category = summarizeList(
     position?.standardCategory || position?.originalName || job.employmentType || '직렬 미확인',
@@ -612,13 +588,6 @@ function PostingListRow({
       >
         <span className="posting-list-number">{displayNumber}</span>
         <span className="posting-list-organization">
-          <span className={`posting-list-logo ${iconFailed || !iconUrl ? 'fallback' : ''}`}>
-            {!iconFailed && iconUrl ? (
-              <img src={iconUrl} alt="" loading="lazy" onError={() => setIconFailed(true)} />
-            ) : (
-              job.organization?.trim()?.charAt(0) || 'J'
-            )}
-          </span>
           <span>
             <strong>{job.organization || '기관 미확인'}</strong>
             <small>{institutionClassification(job)}</small>
@@ -759,8 +728,6 @@ function JobCard({
     : null
   const urgent = daysLeft !== null && daysLeft >= 0 && daysLeft <= 2
   const expired = daysLeft !== null && daysLeft < 0
-  const [iconFailed, setIconFailed] = useState(false)
-  const iconUrl = sourceIconUrl(job)
   const institutionType = institutionLabel(job)
   const institutionClassificationText = institutionClassification(job)
   const employmentLabel = employmentTypeLabel(job.employmentType, job.title)
@@ -787,13 +754,6 @@ function JobCard({
     >
       <div className="card-top">
         <div className="card-brand">
-          <span className={`source-symbol ${iconFailed || !iconUrl ? 'fallback' : ''}`}>
-            {!iconFailed && iconUrl ? (
-              <img src={iconUrl} alt="" loading="lazy" onError={() => setIconFailed(true)} />
-            ) : (
-              job.organization?.trim()?.charAt(0) || 'J'
-            )}
-          </span>
           <span className={`institution-badge ${institutionClass}`}>
             {institutionClassificationText || institutionType}
           </span>

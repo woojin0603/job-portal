@@ -2757,6 +2757,7 @@ body > #root > main {
 .posting-group-card .posting-group-summary {
   height: 100%;
   min-height: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto;
 }
 .posting-group-card .posting-group-symbol { align-self: center; }
